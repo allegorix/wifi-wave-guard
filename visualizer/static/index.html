@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Wi-Fi Guard — Wave-Particle RF Visualizer</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <header class="topbar ok" id="topbar">
+    <div class="brand">
+      <span class="orb-led" id="orbLed"></span>
+      <div>
+        <div class="title" id="bannerTitle">WI-FI GUARD · BASELINE OK</div>
+        <div class="sub mono" id="bannerSub">Waiting for live Wi-Fi scan telemetry…</div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="mode-group">
+        <button class="mode-btn active" data-mode="dual">Wave + Particle</button>
+        <button class="mode-btn" data-mode="wave">Waves</button>
+        <button class="mode-btn" data-mode="particle">Particles</button>
+      </div>
+      <button class="btn-primary" id="btnEnrollAll">Trust Current APs</button>
+      <button class="btn" id="btnTestRogue">Test Anomaly</button>
+      <button class="btn" id="btnScanNow">Scan Now</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: Wave-Particle Field + Multi-AP RSSI Strip -->
+    <section class="field-col">
+      <div class="card field-card">
+        <div class="card-head">
+          <span>Live 2.4 / 5 GHz Wave-Particle RF Field</span>
+          <span class="mono small muted" id="fieldStats">0 APs · 0 particles</span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="fieldCanvas"></canvas>
+          <div class="esp-pill" id="espPill">
+            <span class="esp-dot" id="espDot"></span>
+            <span class="mono" id="espText">ESP8266 RF Sensor: waiting on UDP :9876…</span>
+            <button class="btn-mini" id="btnCalWave">Calibrate</button>
+          </div>
+          <div class="wave-toast hidden" id="waveToast">⚡ RF WAVE DISTURBANCE DETECTED</div>
+          <div class="field-legend">
+            <span><i class="dot" style="background:#38f29c"></i>Trusted</span>
+            <span><i class="dot" style="background:#4cc9f0"></i>Observed</span>
+            <span><i class="dot" style="background:#ffd166"></i>ESP Wave / Open</span>
+            <span><i class="dot" style="background:#ff4d6d"></i>Anomaly Alert</span>
+          </div>
+          <div class="hud hidden" id="apHud"></div>
+        </div>
+      </div>
+
+      <div class="card strip-card">
+        <div class="card-head">
+          <span>Multi-AP RSSI Power Timeline (dBm)</span>
+          <span class="mono small muted" id="scanClock">—</span>
+        </div>
+        <div class="canvas-box strip-box">
+          <canvas id="rssiCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Live AP Inventory & Defensive Alerts -->
+    <aside class="side-col">
+      <div class="card alert-card">
+        <div class="card-head">
+          <span>Defensive Anomaly Alerts (<span id="alertCount">0</span>)</span>
+          <span class="mono small muted" id="sourceTag">—</span>
+        </div>
+        <div class="alert-list" id="alertList">
+          <div class="empty-ok">All monitored networks match your trusted baseline.</div>
+        </div>
+      </div>
+
+      <div class="card ap-card">
+        <div class="card-head">
+          <span>Live Access Points (<span id="apCount">0</span>)</span>
+          <span class="mono small muted">Tap row to focus / trust</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SSID / BSSID</th>
+                <th>Band/Ch</th>
+                <th>Power</th>
+                <th>Encryption</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="apTbody">
+              <tr><td colspan="5" class="empty">Scanning…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.DS_Store
+*.log
+*.pid
+
+# Compiled binaries and runtime scan/alert logs
+firmware/build/
+data/
+*.jsonl
+trusted_aps.json

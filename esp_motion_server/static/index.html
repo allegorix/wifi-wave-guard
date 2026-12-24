@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>ESP Motion Sense — RF Wave Motion Visualizer</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <header class="banner clear" id="statusBanner">
+    <div class="banner-left">
+      <span class="status-led" id="statusLed"></span>
+      <div>
+        <div class="status-title" id="statusTitle">CLEAR · MONITORING</div>
+        <div class="status-sub mono" id="statusSub">Waiting for ESP8266 UDP packets on port 9876…</div>
+      </div>
+    </div>
+    <div class="banner-actions">
+      <button class="btn-primary" id="btnCalibrate">Calibrate Quiet (5s)</button>
+      <button class="btn" id="btnSimToggle">Simulator: OFF</button>
+      <button class="btn" id="btnSimPass">Simulate Pass</button>
+      <button class="btn" id="btnSound">Chime: OFF</button>
+    </div>
+  </header>
+
+  <section class="metrics-grid">
+    <div class="metric-card">
+      <div class="m-label">LIVE RSSI</div>
+      <div class="m-val mono" id="mRssi">— dBm</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-label">ADAPTIVE BASELINE</div>
+      <div class="m-val mono" id="mBase">— dBm</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-label">WAVE DEVIATION (ΔdB)</div>
+      <div class="m-val mono" id="mDelta">0.00 dB</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-label">DISTURBANCE SCORE</div>
+      <div class="m-val mono" id="mScore">0.00</div>
+      <div class="score-bar-bg"><div class="score-bar-fill" id="scoreBar"></div></div>
+    </div>
+    <div class="metric-card">
+      <div class="m-label">RATE / QUIET σ</div>
+      <div class="m-val mono" id="mRate">0 Hz · σ 0.75</div>
+    </div>
+  </section>
+
+  <main class="main-grid">
+    <div class="left-col">
+      <div class="card wave-card">
+        <div class="card-head">
+          <span>2.4 GHz Link RSSI Waveform (Real-Time Interference)</span>
+          <span class="mono small muted" id="waveLegend">Cyan: Filtered · Amber: Baseline · Red: Motion</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="waveCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="card fft-card">
+          <div class="card-head">
+            <span>Multipath Fading Cadence Spectrum (FFT)</span>
+            <span class="mono small muted">0.5 – 15 Hz motion band</span>
+          </div>
+          <div class="canvas-wrap small-canvas">
+            <canvas id="fftCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="card ctrl-card">
+          <div class="card-head">
+            <span>Detector Tuning &amp; Connected Nodes</span>
+            <span class="mono small muted" id="udpBadge">UDP :9876</span>
+          </div>
+          <div class="ctrl-body">
+            <label class="slider-row">
+              <span>Alert Threshold: <strong class="mono" id="lblThresh">2.4</strong></span>
+              <input type="range" id="rngThresh" min="1.2" max="6.0" step="0.1" value="2.4" />
+            </label>
+            <label class="slider-row">
+              <span>Smoothing (EMA α): <strong class="mono" id="lblAlpha">0.45</strong></span>
+              <input type="range" id="rngAlpha" min="0.08" max="0.85" step="0.02" value="0.45" />
+            </label>
+            <div class="nodes-box" id="nodesBox">
+              <span class="small muted">No ESP8266 nodes streaming yet. Flash firmware or click <strong>Simulator</strong>.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card log-card">
+      <div class="card-head">
+        <span>Motion &amp; Interference Events (<span id="evCount">0</span>)</span>
+        <button class="btn-xs" id="btnClearLog">Clear</button>
+      </div>
+      <div class="event-list" id="eventList">
+        <div class="empty-msg">No motion disturbances detected yet.</div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
